@@ -93,7 +93,7 @@ function Login() {
         <div className="relative mb-1">
           <input
             className="w-full border border-gray-300 dark:border-gray-600 p-2 mb-1 rounded bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors duration-300 "
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Enter your password"
             onChange={(e) => {
               setPassword(e.target.value);
@@ -101,7 +101,13 @@ function Login() {
             value={password}
             disabled={loading}
           />
-          <span>{showPassword ? <FaEyeSlash /> : <FaEye />}</span>
+          <span
+            className="absolute right-3 top-3 cursor-pointer text-gray-600 dark:text-gray-300"
+            onClick={() => setShowPassword(!showPassword)}
+            role="button"
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </span>
         </div>
         {errors.password && (
           <p className="text-red-600 dark:text-red-400 text-sm mb-2">
